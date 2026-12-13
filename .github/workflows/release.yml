@@ -1,7 +1,10 @@
 name: release
 
+# Releases are cut by pushing to the "release" branch (or by pushing a v* tag).
+# The version comes from VERSION in scan.py; an existing release is never overwritten.
 on:
   push:
+    branches: [release]
     tags: ["v*"]
 
 permissions:
@@ -34,7 +37,15 @@ jobs:
       - name: Publish release
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ github.ref_name }}
         run: |
+          if [ "${GITHUB_REF_TYPE}" = "tag" ]; then
+            TAG="${GITHUB_REF_NAME}"
+          else
+            TAG="v$(python3 -c "import re;print(re.search(r'VERSION = \"([^\"]+)\"', open('skills/skill-scout/scripts/scan.py').read()).group(1))")"
+          fi
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Release $TAG already exists; bump VERSION instead of overwriting." >&2
+            exit 1
+          fi
           gh release create "$TAG" dist/skill-scout.skill dist/SHA256SUMS \
-            --title "Securidge Skill Scout $TAG" --notes-file .github/release-notes.md
+            --target "${GITHUB_SHA}" --title "Securidge Skill Scout $TAG" --notes-file .github/release-notes.md
