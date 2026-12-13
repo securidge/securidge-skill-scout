@@ -1,0 +1,16 @@
+{
+  "name": "securidge",
+  "owner": { "name": "Securidge", "url": "https://github.com/securidge" },
+  "description": "Securidge tools for AI agents",
+  "plugins": [
+    {
+      "name": "skill-scout",
+      "source": "./",
+      "description": "Find, security-check and install agent skills. Static scanner plus a guided review; the user makes the final call.",
+      "version": "1.0.0",
+      "license": "MIT",
+      "strict": false,
+      "skills": ["./skills/skill-scout"]
+    }
+  ]
+}

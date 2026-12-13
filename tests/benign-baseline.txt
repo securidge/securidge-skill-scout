@@ -1,0 +1,9 @@
+# Benign baseline used to measure false positives (v1.0.0, 2026-12-13)
+# repository                commit                                    skills
+anthropics/skills           c82f95bc9d46711013adb11f692bcd915f559ce0  19
+daleseo/korean-skills       ae12ba27982ebeff03b46dc738365aaa34260d9a  3
+getsentry/skills            c6bfe453920f579a497019f3b03e8adbf182c32d  32
+mattpocock/skills           7dd7987c1ed67ba8703b93955830fc755546ec21  40
+nomadamas/k-skill           4e3bb066c8bce18d88e414d8606b8b24077e172d  136
+trailofbits/skills          c8b882174a4a67ef0ff56ea9eb1f02fd62e764e5  100
+vercel-labs/agent-skills    18e8440f8e9eebe072fe1617bf19af957e942a97  9

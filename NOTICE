@@ -1,0 +1,7 @@
+Securidge Skill Scout
+Copyright (c) 2026 Kwangmo Kim (Securidge). MIT License.
+
+The skill-discovery workflow (search, check quality signals, present options,
+offer to install) is adapted from the "find-skills" skill in vercel-labs/skills
+(https://github.com/vercel-labs/skills), Copyright (c) 2026 Vercel, Inc.,
+used under the MIT License. The text was rewritten; no files were copied.
